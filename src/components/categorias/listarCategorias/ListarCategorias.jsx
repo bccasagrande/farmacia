@@ -1,0 +1,42 @@
+import { useEffect, useState } from 'react'
+import api from '../../../service/Service'
+import CardCategoria from '../cardCategoria/CardCategoria'
+import { Link } from 'react-router-dom'
+
+function ListarCategorias() {
+  const [categorias, setCategorias] = useState([])
+
+  async function buscarCategorias() {
+    try {
+      const resposta = await api.get('/categorias')
+      setCategorias(resposta.data)
+    } catch (erro) {
+      alert('Erro ao buscar categorias!')
+    }
+  }
+
+  useEffect(() => {
+    buscarCategorias()
+  }, [])
+
+  return (
+    <div className='w-full flex justify-center min-h-screen bg-green-100 py-8'>
+      <div className='container flex flex-col items-center gap-4'>
+        <div className='flex justify-between w-full'>
+          <h1 className='text-4xl font-bold text-green-900'>Categorias</h1>
+          <Link to='/cadastrarCategoria'
+            className='bg-green-800 text-white px-4 py-2 rounded-lg hover:bg-green-600'>
+            Nova Categoria
+          </Link>
+        </div>
+        <div className='grid grid-cols-1 md:grid-cols-3 gap-4 w-full'>
+          {categorias.map(categoria => (
+            <CardCategoria key={categoria.id} categoria={categoria} />
+          ))}
+        </div>
+      </div>
+    </div>
+  )
+}
+
+export default ListarCategorias
