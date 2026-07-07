@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
-import api from '../../../service/Service'
+import { listar, deletar } from '../../../service/Service'
 
 function DeletarCategoria() {
   const navigate = useNavigate()
@@ -9,8 +9,7 @@ function DeletarCategoria() {
 
   async function buscarPorId(id) {
     try {
-      const resposta = await api.get(`/categorias/${id}`)
-      setCategoria(resposta.data)
+      await listar(`/categorias/${id}`, setCategoria)
     } catch (erro) {
       alert('Erro ao buscar categoria!')
     }
@@ -22,7 +21,7 @@ function DeletarCategoria() {
 
   async function deletarCategoria() {
     try {
-      await api.delete(`/categorias/${id}`)
+      await deletar(`/categorias/${id}`)
       alert('Categoria deletada com sucesso!')
       navigate('/categorias')
     } catch (erro) {
@@ -57,3 +56,4 @@ function DeletarCategoria() {
 }
 
 export default DeletarCategoria
+

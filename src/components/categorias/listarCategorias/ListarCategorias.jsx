@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import api from '../../../service/Service'
+import { listar } from '../../../service/Service'
 import CardCategoria from '../cardCategoria/CardCategoria'
 import { Link } from 'react-router-dom'
 
@@ -8,8 +8,7 @@ function ListarCategorias() {
 
   async function buscarCategorias() {
     try {
-      const resposta = await api.get('/categorias')
-      setCategorias(resposta.data)
+      await listar('/categorias', setCategorias)
     } catch (erro) {
       alert('Erro ao buscar categorias!')
     }

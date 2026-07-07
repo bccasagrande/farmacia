@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
-import api from '../../../service/Service'
+import { listar, cadastrar, atualizar } from '../../../service/Service'
 
 function FormCategoria() {
   const navigate = useNavigate()
@@ -10,8 +10,7 @@ function FormCategoria() {
 
   async function buscarPorId(id) {
     try {
-      const resposta = await api.get(`/categorias/${id}`)
-      setCategoria(resposta.data)
+      await listar(`/categorias/${id}`, setCategoria)
     } catch (erro) {
       alert('Erro ao buscar categoria!')
     }
@@ -29,10 +28,10 @@ function FormCategoria() {
     e.preventDefault()
     try {
       if (id) {
-        await api.put('/categorias', categoria)
+        await atualizar('/categorias', categoria, setCategoria)
         alert('Categoria atualizada com sucesso!')
       } else {
-        await api.post('/categorias', categoria)
+        await cadastrar('/categorias', categoria, setCategoria)
         alert('Categoria cadastrada com sucesso!')
       }
       navigate('/categorias')
