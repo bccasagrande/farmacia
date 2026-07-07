@@ -1,10 +1,3 @@
-<<<<<<< HEAD
-function App() {
-  return (
-    <div>
-      <h1>Farmácia</h1>
-    </div>
-=======
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import Navbar from './components/navbar/Navbar'
 import Footer from './components/footer/Footer'
@@ -26,8 +19,8 @@ function App() {
       </Routes>
       <Footer />
     </BrowserRouter>
->>>>>>> crud_categoria
   )
 }
 
 export default App
+
