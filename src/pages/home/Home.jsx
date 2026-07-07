@@ -1,11 +1,11 @@
 function Home() {
   return (
-    <div className='w-full flex justify-center min-h-screen' style={{background: 'linear-gradient(180deg, #e8f5e9, #ffffff)'}}>
-      <div className='container flex flex-col items-center py-20 gap-6'>
-        <div className='text-7xl'>🏥</div>
-        <h1 className='text-5xl font-bold text-green-900 text-center'>Bem-vindo à Farmácia!</h1>
-        <p className='text-xl text-green-700 text-center max-w-lg'>Sua saúde é nossa prioridade. Encontre os melhores produtos e categorias para o seu bem-estar.</p>
-        <a href='/categorias' className='bg-green-800 text-white px-8 py-3 rounded-full text-lg hover:bg-green-600 transition-all duration-200 shadow-lg'>
+    <div className='w-full flex justify-center min-h-screen bg-white'>
+      <div className='container flex flex-col items-center justify-center py-20 gap-6'>
+        <div className='w-16 h-1 bg-green-600 rounded-full'></div>
+        <h1 className='text-5xl font-light text-gray-800 text-center tracking-wide'>Farmácia</h1>
+        <p className='text-lg text-gray-500 text-center max-w-md'>Gerencie produtos e categorias de forma simples e eficiente.</p>
+        <a href='/categorias' className='mt-4 bg-green-700 text-white px-8 py-3 rounded-full text-base hover:bg-green-500 transition-all duration-300'>
           Ver Categorias
         </a>
       </div>
