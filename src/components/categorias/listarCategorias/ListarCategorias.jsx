@@ -20,16 +20,16 @@ function ListarCategorias() {
   }, [])
 
   return (
-    <div className='w-full flex justify-center min-h-screen bg-green-100 py-8'>
-      <div className='container flex flex-col items-center gap-4'>
-        <div className='flex justify-between w-full'>
-          <h1 className='text-4xl font-bold text-green-900'>Categorias</h1>
+    <div className='w-full flex justify-center min-h-screen py-8' style={{background: 'linear-gradient(180deg, #e8f5e9, #ffffff)'}}>
+      <div className='container flex flex-col gap-6'>
+        <div className='flex justify-between items-center'>
+          <h1 className='text-4xl font-bold text-green-900'>💊 Categorias</h1>
           <Link to='/cadastrarCategoria'
-            className='bg-green-800 text-white px-4 py-2 rounded-lg hover:bg-green-600'>
-            Nova Categoria
+            className='bg-green-800 text-white px-5 py-2 rounded-full hover:bg-green-600 transition-all duration-200 shadow-md'>
+            + Nova Categoria
           </Link>
         </div>
-        <div className='grid grid-cols-1 md:grid-cols-3 gap-4 w-full'>
+        <div className='grid grid-cols-1 md:grid-cols-3 gap-4'>
           {categorias.map(categoria => (
             <CardCategoria key={categoria.id} categoria={categoria} />
           ))}
